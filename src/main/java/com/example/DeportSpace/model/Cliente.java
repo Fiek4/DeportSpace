@@ -38,5 +38,5 @@ public class Cliente {
     private String telefono;
 
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
-    private List<Reserva> reservas;
+    private List<Reserva> listaReservas;
 }

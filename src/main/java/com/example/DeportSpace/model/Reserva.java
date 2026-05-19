@@ -1,7 +1,7 @@
 package com.example.DeportSpace.model;
 
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,8 +25,8 @@ public class Reserva {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private LocalDateTime fechaReserva;
+    @Column(name = "fecha_reserva", nullable = false)
+    private LocalDate fechaReserva;
 
     @ManyToOne
     @JoinColumn(name = "cliente_id", nullable = false)
@@ -35,4 +35,8 @@ public class Reserva {
     @ManyToOne
     @JoinColumn(name = "cancha_id", nullable = false)
     private Cancha cancha;
+
+    @ManyToOne
+    @JoinColumn(name = "horario_id", nullable = false)
+    private Horario horario;
 }

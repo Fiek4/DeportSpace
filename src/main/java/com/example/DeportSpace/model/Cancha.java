@@ -2,11 +2,14 @@
 package com.example.DeportSpace.model;
 
 import java.math.BigDecimal;
+import java.util.List;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,14 +30,17 @@ public class Cancha {
     private String nombreCancha;
 
     //precio de la reserva/hora
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal precioReserva;
 
-    // Estado de la reserva (disponible o no)
-    @Column(nullable = false)
-    private boolean disponible = true;
+    @Column(nullable = false, length = 30)
+    private String estado;
 
     // Tipo de cancha (futbol, tenis, etc.)
     @Column(nullable = false)
     private String tipoCancha;
+
+    //una cancha tiene muchos horarios disponibles asociados a ella
+    @OneToMany(mappedBy = "cancha", cascade = CascadeType.ALL)
+    private List<Horario> horariosDisponibles;
 }
